@@ -1,0 +1,2 @@
+# NothingGameBackground
+バックグラウンドでも「何も起きないゲーム」を続けれるようにするChrome拡張機能
