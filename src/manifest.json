@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "何も起きないゲーム - 自動放置",
+  "version": "1.0.0",
+  "description": "何も起きないゲームをバックグラウンドで動かせるようにします。",
+  "permissions": [
+    "declarativeNetRequest",
+    "alarms",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://nothing-game-9z1.pages.dev/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://nothing-game-9z1.pages.dev/*"],
+      "js": ["content-bridge.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "app_override",
+        "enabled": true,
+        "path": "rules/rules.json"
+      }
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "replacement/app.js",
+        "replacement/core.js"
+      ],
+      "matches": [
+        "https://nothing-game-9z1.pages.dev/*"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/replacement/app.js"
+      }
+    },
+    "condition": {
+      "urlFilter": "||nothing-game-9z1.pages.dev/app.js",
+      "resourceTypes": ["script"]
+    }
+  }
+]
